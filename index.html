@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocabulaire 7P — Ton Studio de Révision 🚀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --yellow: #ffc800;
+      --orange: #ff9600;
+      --orange-dark: #e07b00;
+      --red: #ff4b4b;
+      --red-dark: #d93636;
+      --ink: #2b3440;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Boutons 3D tactiles style Duolingo */
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .btn-green:hover { background: #61dc05; }
+    .btn-green:active { box-shadow: 0 0 0 var(--green-dark); }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+    .btn-blue:hover { background: #29bcff; }
+    .btn-blue:active { box-shadow: 0 0 0 var(--blue-dark); }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--orange-dark);
+    }
+    .btn-orange:hover { background: #ffa624; }
+    .btn-orange:active { box-shadow: 0 0 0 var(--orange-dark); }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--red-dark);
+    }
+    .btn-red:hover { background: #ff5e5e; }
+    .btn-red:active { box-shadow: 0 0 0 var(--red-dark); }
+
+    .btn-white {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid #e5e7eb;
+      box-shadow: 0 4px 0 #d1d5db;
+    }
+    .btn-white:hover { background: #f8fafc; }
+    .btn-white:active { box-shadow: 0 0 0 #d1d5db; }
+
+    /* Carte 3D retournable */
+    .perspective-1200 { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .card-flip {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Animation de rebond joyeux */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.35s ease; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 100;
+      animation: confettiFall 1.8s linear forwards;
+    }
+
+    .diff-ok { background: #dcfce7; color: #166534; }
+    .diff-bad { background: #fee2e2; color: #b91c1c; text-decoration: underline; }
+    .diff-missing { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barre supérieure ludique -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Mascotte + Titre -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-[#1cb0f6] border-b-4 border-[#1899d6] flex items-center justify-center text-xl shadow-xs shrink-0" aria-hidden="true">
+          🦊
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-black text-slate-800 leading-tight truncate">Vocabulaire 7P</h1>
+          <p class="text-[11px] font-bold text-slate-400 leading-tight truncate">Ton studio de révision FR → DE</p>
+        </div>
+      </div>
+
+      <!-- Barre de progression centrale -->
+      <div class="hidden md:flex flex-col items-center flex-1 max-w-xs mx-4">
+        <div class="w-full flex items-center justify-between text-[11px] font-black text-slate-500 mb-1">
+          <span id="cardCounter">Carte 0 / 0</span>
+          <span id="cardBoxBadge" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Boîte 1</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-[#58cc02] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Série, XP & Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-2.5 py-1 rounded-xl bg-orange-50 border-2 border-orange-200 text-orange-600 font-black text-xs flex items-center gap-1" title="Série de bonnes réponses">
+          <span>🔥</span><span id="streakCount">0</span>
+        </div>
+        <div class="px-2.5 py-1 rounded-xl bg-amber-50 border-2 border-amber-200 text-amber-600 font-black text-xs flex items-center gap-1" title="Points d'expérience">
+          <span>⭐</span><span id="xpCount">0</span>
+        </div>
+        <button id="openDeckModalBtn" class="btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+          + Paquet
+        </button>
+        <button id="openHelpModalBtn" class="btn-3d btn-white w-8 h-8 rounded-xl text-xs font-black cursor-pointer" title="Aide">
+          ?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Colonne gauche : Boîtes de Leitner & Options -->
+    <aside class="lg:col-span-4 space-y-4 order-2 lg:order-1">
+      <!-- Planificateur de date d'examen -->
+      <section class="bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-black uppercase tracking-wider text-slate-400">📅 Date de l'examen</h2>
+          <span id="examCountdownBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-100 text-amber-700 font-black text-xs whitespace-nowrap">J-?</span>
+        </div>
+        <input
+          id="examDateInput"
+          type="date"
+          class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#1cb0f6]"
+        />
+        <div id="examSummary" class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 py-2 px-1">
+            <div class="text-[10px] font-black text-sky-500">Jours</div>
+            <div id="examDaysLeft" class="text-base font-black text-sky-700">—</div>
+          </div>
+          <div class="rounded-2xl bg-orange-50 border-2 border-orange-200 py-2 px-1">
+            <div class="text-[10px] font-black text-orange-500">Objectif/j</div>
+            <div id="examDailyTarget" class="text-base font-black text-orange-700">—</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 py-2 px-1">
+            <div class="text-[10px] font-black text-emerald-500">Maîtrisées</div>
+            <div id="examMasteredCount" class="text-base font-black text-emerald-700">0</div>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-500">
+            <span id="dailyGoalLabel">Fait aujourd'hui : 0</span>
+            <span id="intervalModeLabel" class="text-sky-600">Rythme normal</span>
+          </div>
+          <div class="h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="dailyGoalBar" class="h-full bg-[#1cb0f6] rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="sprintModeBtn" class="btn-3d btn-orange w-full py-2 rounded-2xl text-xs font-black cursor-pointer">
+          ⚡ Mode sprint d'examen
+        </button>
+      </section>
+
+      <!-- Boîtes de Leitner (1 à 4) -->
+      <section class="bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-black uppercase tracking-wider text-slate-400">Tes 4 boîtes magiques</h2>
+          <span class="text-xs font-bold text-emerald-600">À réviser : <span id="dueCount">0</span></span>
+        </div>
+        <div id="boxBreakdown" class="grid grid-cols-4 gap-2 text-center"></div>
+        <p class="mt-3 text-[11px] font-semibold text-slate-500 text-center">
+          Plus une carte avance, plus tu la connais bien ! 🏆
+        </p>
+      </section>
+
+      <!-- Choix du paquet, filtres et modes -->
+      <section class="bg-white rounded-3xl border-2 border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+        <div>
+          <label for="deckSelect" class="block text-xs font-black uppercase tracking-wider text-slate-400 mb-1.5">Paquet actif</label>
+          <select id="deckSelect" class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#1cb0f6]">
+          </select>
+        </div>
+
+        <!-- Filtres d'unités en pastilles -->
+        <div>
+          <span class="block text-xs font-black uppercase tracking-wider text-slate-400 mb-2">Choisir une unité</span>
+          <div id="unitPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Sélecteur de mode -->
+        <div>
+          <span class="block text-xs font-black uppercase tracking-wider text-slate-400 mb-2">Mode de jeu</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-mode="typed" class="mode-btn btn-3d py-2.5 px-2 rounded-2xl text-xs font-extrabold cursor-pointer">
+              ⌨️ Écrire
+            </button>
+            <button data-mode="spoken" class="mode-btn btn-3d py-2.5 px-2 rounded-2xl text-xs font-extrabold cursor-pointer">
+              🗣️ Oral
+            </button>
+            <button data-mode="flip" class="mode-btn btn-3d py-2.5 px-2 rounded-2xl text-xs font-extrabold cursor-pointer">
+              🃏 Cartes
+            </button>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-2.5 pt-2 border-t-2 border-slate-100">
+          <label class="flex items-center justify-between gap-2 text-sm font-bold text-slate-700 cursor-pointer">
+            <span>👀 Tout réviser (même maîtrisés)</span>
+            <input id="reviewAllToggle" type="checkbox" class="w-5 h-5 rounded accent-[#ff9600] cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 text-sm font-bold text-slate-700 cursor-pointer">
+            <span>🏆 Voir seulement les maîtrisés</span>
+            <input id="masteredOnlyToggle" type="checkbox" class="w-5 h-5 rounded accent-[#58cc02] cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 text-sm font-bold text-slate-700 cursor-pointer">
+            <span>🧩 Texte à trous</span>
+            <input id="clozeToggle" type="checkbox" class="w-5 h-5 rounded accent-[#58cc02] cursor-pointer" />
+          </label>
+          <label class="flex items-center justify-between gap-2 text-sm font-bold text-slate-700 cursor-pointer">
+            <span>🔊 Lire en allemand auto</span>
+            <input id="autoSpeakToggle" type="checkbox" class="w-5 h-5 rounded accent-[#1cb0f6] cursor-pointer" />
+          </label>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button id="shuffleBtn" class="btn-3d btn-white flex-1 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer">
+            🔀 Mélanger
+          </button>
+          <button id="resetProgressBtn" class="btn-3d btn-white px-3 py-2.5 rounded-2xl text-xs font-extrabold text-rose-500 cursor-pointer">
+            Réinitialiser
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Colonne droite : Zone de flashcard active -->
+    <section class="lg:col-span-8 space-y-4 order-1 lg:order-2">
+      <div class="perspective-1200">
+        <div id="cardInner" class="relative preserve-3d card-flip min-h-[380px] sm:min-h-[410px]">
+          <!-- FACE AVANT (FRANÇAIS) -->
+          <div class="backface-hidden bg-white rounded-3xl border-2 border-slate-200 border-b-[6px] border-b-slate-300 p-6 sm:p-9 flex flex-col justify-between min-h-[380px] sm:min-h-[410px]">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="sourceLangTag" class="px-3 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-700">
+                    FR · Français
+                  </span>
+                  <span id="unitTag" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600">
+                    Unité 1
+                  </span>
+                  <span id="leechBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-black bg-rose-100 text-rose-600 border border-rose-200">
+                    ⚠️ Difficile
+                  </span>
+                  <span id="masteredBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-700 border border-emerald-200">
+                    🏆 Maîtrisé
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="toggleMasteredBtn" class="btn-3d btn-white px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-emerald-600 cursor-pointer" title="Mettre en pause ou réactiver cette carte">
+                    🏆 Maîtrisé
+                  </button>
+                  <button id="hintBtn" class="btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold text-amber-600 cursor-pointer">
+                    💡 Indice (H)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Question en français -->
+              <div class="my-6 sm:my-8 space-y-3">
+                <p id="promptText" class="text-2xl sm:text-4xl font-black text-slate-800 leading-snug"></p>
+                <p id="hintText" class="hidden text-sm font-bold text-amber-700 bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-2.5"></p>
+                <p id="clozeNote" class="hidden text-sm font-bold text-sky-700 bg-sky-50 border-2 border-sky-200 rounded-2xl px-4 py-2.5"></p>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t-2 border-slate-100">
+              <!-- MODE ÉCRIRE -->
+              <div id="typedControls" class="space-y-3">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="answerInput"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    placeholder="Écris la traduction en allemand…"
+                    class="flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-base font-bold text-slate-800 focus:outline-none focus:border-[#1cb0f6] focus:bg-white"
+                  />
+                  <button id="checkTypedBtn" class="btn-3d btn-green px-6 py-3 rounded-2xl text-sm font-black cursor-pointer shrink-0">
+                    Vérifier ✓
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div id="umlautBar" class="flex flex-wrap gap-1.5"></div>
+                  <span class="text-[11px] font-bold text-slate-400">Astuce : ss = ß</span>
+                </div>
+              </div>
+
+              <!-- MODE ORAL -->
+              <div id="spokenControls" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <p class="text-sm font-bold text-slate-600">Dis la traduction à voix haute, puis clique pour vérifier ! 🎤</p>
+                <div class="flex gap-2">
+                  <button id="listenOralBtn" class="btn-3d btn-blue px-4 py-3 rounded-2xl text-sm font-black cursor-pointer">
+                    🔊 Écouter
+                  </button>
+                  <button id="revealSpokenBtn" class="btn-3d btn-green px-5 py-3 rounded-2xl text-sm font-black cursor-pointer">
+                    Voir la réponse
+                  </button>
+                </div>
+              </div>
+
+              <!-- MODE CARTES -->
+              <div id="flipControls" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <p class="text-sm font-bold text-slate-600">Essaie de te souvenir, puis retourne la carte ! <span class="text-slate-400">(Espace)</span></p>
+                <button id="flipFrontBtn" class="btn-3d btn-blue px-6 py-3 rounded-2xl text-sm font-black cursor-pointer">
+                  🔄 Retourner
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- FACE ARRIÈRE (RÉPONSE EN ALLEMAND) -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#1cb0f6] text-white rounded-3xl border-2 border-[#1899d6] border-b-[6px] border-b-[#1480b5] p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span id="targetLangTag" class="px-3 py-1 rounded-full text-xs font-black bg-white/25 text-white">
+                  DE · Allemand
+                </span>
+                <button id="speakBackBtn" class="btn-3d btn-white px-3.5 py-1.5 rounded-xl text-xs font-black text-sky-700 cursor-pointer">
+                  🔊 Écouter
+                </button>
+              </div>
+
+              <p id="backPromptSub" class="text-sm font-bold text-sky-100 mb-2"></p>
+              <p id="backAnswerText" class="text-2xl sm:text-4xl font-black leading-snug"></p>
+              <p id="backExtraText" class="hidden mt-4 text-sm font-bold bg-white/15 rounded-2xl px-4 py-2.5"></p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t-2 border-white/20">
+              <div class="grid grid-cols-3 gap-2">
+                <button data-rate="1" class="rate-btn btn-3d btn-red py-3 px-2 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+                  À revoir 😅
+                </button>
+                <button data-rate="2" class="rate-btn btn-3d btn-orange py-3 px-2 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+                  Presque 🤔
+                </button>
+                <button data-rate="3" class="rate-btn btn-3d btn-green py-3 px-2 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+                  Je gère ! 🎉
+                </button>
+              </div>
+              <button id="flipBackBtn" class="w-full text-center text-xs font-extrabold text-sky-100 hover:text-white cursor-pointer">
+                ↩ Retourner en français (Espace)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panneau de feedback joyeux (Modes Écrire & Oral) -->
+      <div id="feedbackPanel" class="hidden animate-pop rounded-3xl border-2 p-5 bg-white shadow-xs space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div id="feedbackStatus" class="text-lg font-black"></div>
+            <p id="feedbackNote" class="text-sm font-bold text-slate-600 mt-0.5"></p>
+          </div>
+          <button id="speakFeedbackBtn" class="btn-3d btn-blue px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer">
+            🔊 Prononcer
+          </button>
+        </div>
+
+        <div id="diffContainer" class="hidden bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+          <div class="text-xs font-black uppercase tracking-wider text-slate-400">Comparaison lettre par lettre</div>
+          <div id="diffOutput" class="font-bold text-sm flex flex-wrap gap-1.5"></div>
+          <div id="expectedAnswerLine" class="text-sm font-black text-slate-800 pt-1"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-slate-100">
+          <div class="flex flex-wrap gap-2">
+            <button data-rate="1" class="rate-btn btn-3d btn-red px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+              À revoir (Boîte 1)
+            </button>
+            <button data-rate="2" class="rate-btn btn-3d btn-orange px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+              Presque
+            </button>
+            <button data-rate="3" class="rate-btn btn-3d btn-green px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+              Réussi ! (+10 XP)
+            </button>
+            <button id="luckyBtn" class="hidden btn-3d btn-white px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-rose-600 cursor-pointer">
+              🎲 Coup de chance / À revoir
+            </button>
+          </div>
+          <button id="nextCardBtn" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black cursor-pointer">
+            Suivante →
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation bas de carte -->
+      <div class="flex items-center justify-between pt-1">
+        <button id="prevCardBtn" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          ← Précédente
+        </button>
+        <p class="text-xs font-bold text-slate-400 hidden sm:block">
+          Raccourcis : Entrée (vérifier) · Espace (retourner) · H (indice)
+        </p>
+        <button id="skipCardBtn" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          Passer →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale : Créer un paquet personnalisé -->
+  <div id="deckModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+        <div>
+          <h2 class="text-xl font-black text-slate-800">Créer un paquet 📚</h2>
+          <p class="text-xs font-bold text-slate-500">Pour la géographie, la biologie, l'histoire, l'anglais ou tout autre cours !</p>
+        </div>
+        <button id="closeDeckModalBtn" class="btn-3d btn-white w-9 h-9 rounded-xl font-black cursor-pointer">✕</button>
+      </div>
+
+      <!-- Modèles prêts à l'emploi -->
+      <div>
+        <span class="block text-xs font-black uppercase tracking-wider text-slate-400 mb-2">Exemples rapides</span>
+        <div class="flex flex-wrap gap-2">
+          <button data-template="geo" class="template-btn btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+            🗺️ Géographie (Suisse)
+          </button>
+          <button data-template="bio" class="template-btn btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+            🧬 Biologie (Corps humain)
+          </button>
+          <button data-template="hist" class="template-btn btn-3d btn-white px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+            🏛️ Histoire (Dates clés)
+          </button>
+        </div>
+      </div>
+
+      <form id="customDeckForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1">Nom du paquet</label>
+            <input id="customDeckTitle" type="text" required placeholder="Ex. : Géographie — Les cantons" class="w-full rounded-2xl border-2 border-slate-200 px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-600 mb-1">Voix de lecture</label>
+            <input id="customVoiceLang" type="text" value="de-CH" placeholder="de-CH, fr-CH, en-GB" class="w-full rounded-2xl border-2 border-slate-200 px-3 py-2 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-600 mb-1">Étiquette Question (recto)</label>
+            <input id="customSourceLabel" type="text" value="FR · Question" class="w-full rounded-2xl border-2 border-slate-200 px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-600 mb-1">Étiquette Réponse (verso)</label>
+            <input id="customTargetLabel" type="text" value="Réponse" class="w-full rounded-2xl border-2 border-slate-200 px-3 py-2 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-600 mb-1">
+            Tes cartes (1 par ligne : <code class="bg-slate-100 px-1 rounded">Unité | Question | Réponse</code> ou CSV)
+          </label>
+          <textarea id="customDeckInput" rows="6" required placeholder="Cantons | Chef-lieu de Vaud | Lausanne&#10;Cantons | Plus grand lac de Suisse | Lac Léman" class="w-full rounded-2xl border-2 border-slate-200 px-3 py-2.5 text-sm font-mono"></textarea>
+        </div>
+
+        <div id="customDeckError" class="hidden text-xs font-extrabold text-rose-600 bg-rose-50 border-2 border-rose-200 rounded-2xl p-3"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" id="exportDeckBtn" class="btn-3d btn-white px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer">
+            Exporter (JSON)
+          </button>
+          <div class="flex gap-2">
+            <button type="button" id="deleteCustomDeckBtn" class="hidden btn-3d btn-red px-4 py-2.5 rounded-2xl text-xs font-extrabold cursor-pointer">
+              Supprimer
+            </button>
+            <button type="submit" class="btn-3d btn-green px-5 py-2.5 rounded-2xl text-sm font-black cursor-pointer">
+              Enregistrer et jouer !
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale : Aide -->
+  <div id="helpModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-black text-slate-800">Comment ça marche ? 💡</h2>
+        <button id="closeHelpModalBtn" class="btn-3d btn-white w-9 h-9 rounded-xl font-black cursor-pointer">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-sm font-semibold text-slate-600 list-disc pl-5">
+        <li><strong>Français → Allemand :</strong> Tu vois toujours le français en premier, comme en classe.</li>
+        <li><strong>Astuce suisse :</strong> Écrire <strong>ss</strong> à la place de <strong>ß</strong> est accepté !</li>
+        <li><strong>4 boîtes magiques :</strong> Si tu réussis une carte, elle monte de boîte. Si tu te trompes, elle retourne en Boîte 1 pour mieux la retenir.</li>
+        <li><strong>Sauvegarde automatique :</strong> Tout est gardé sur cet appareil (ordinateur, iPad ou téléphone).</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DONNÉES PRÉ-CHARGÉES : WORTSCHATZ 7P (PEPS) & MODÈLES PERSONNALISÉS
+    // =========================================================================
+    const PEPS_DECK = {
+      id: 'peps-7p',
+      title: 'Allemand 7P — Peps (Einheiten 1–7)',
+      sourceLabel: 'FR · Français',
+      targetLabel: 'DE · Allemand',
+      voiceLang: 'de-CH',
+      cards: [
+        // Einheit 1
+        { id: 'e1-1', unit: 'Unité 1', fr: "Je m'appelle...", de: 'Ich heisse...', hint: 'Verbe heissen' },
+        { id: 'e1-2', unit: 'Unité 1', fr: "J'ai 10 ans.", de: 'Ich bin 10 Jahre alt.', hint: 'En allemand on dit « Je suis 10 ans vieux »' },
+        { id: 'e1-3', unit: 'Unité 1', fr: "J'habite à Pully.", de: 'Ich wohne in Pully.', hint: 'Verbe wohnen' },
+        { id: 'e1-4', unit: 'Unité 1', fr: 'Je viens de la Suisse.', de: 'Ich komme aus der Schweiz.', hint: 'kommen aus der...' },
+        { id: 'e1-5', unit: 'Unité 1', fr: 'Je parle allemand.', de: 'Ich spreche Deutsch.', hint: 'Verbe sprechen' },
+        { id: 'e1-6', unit: 'Unité 1', fr: "J'ai une soeur.", de: 'Ich habe eine Schwester.', hint: 'féminin : eine' },
+        { id: 'e1-7', unit: 'Unité 1', fr: "J'ai un frère.", de: 'Ich habe einen Bruder.', hint: 'accusatif masculin : einen' },
+        { id: 'e1-8', unit: 'Unité 1', fr: "Je n'ai pas de frères et soeurs.", de: 'Ich habe keine Geschwister.', hint: 'keine + pluriel' },
+        { id: 'e1-9', unit: 'Unité 1', fr: 'Ma couleur préférée est le bleu.', de: 'Meine Lieblingsfarbe ist Blau.', hint: 'Lieblings- = préféré' },
+        { id: 'e1-10', unit: 'Unité 1', fr: 'Mes cheveux sont blonds.', de: 'Meine Haare sind blond.', hint: 'die Haare' },
+        // Einheit 2
+        { id: 'e2-1', unit: 'Unité 2', fr: 'le lundi', de: 'am Montag', hint: 'am + jour' },
+        { id: 'e2-2', unit: 'Unité 2', fr: 'le mercredi', de: 'am Mittwoch', hint: 'milieu de la semaine' },
+        { id: 'e2-3', unit: 'Unité 2', fr: 'le week-end', de: 'am Wochenende', hint: 'Woche + Ende' },
+        { id: 'e2-4', unit: 'Unité 2', fr: 'Que fais-tu le lundi ?', de: 'Was machst du am Montag?', hint: 'Was machst du...' },
+        { id: 'e2-5', unit: 'Unité 2', fr: "faire de l'équitation", de: 'reiten', hint: 'ich reite, du reitest' },
+        { id: 'e2-6', unit: 'Unité 2', fr: 'nager', de: 'schwimmen', hint: 'ich schwimme' },
+        { id: 'e2-7', unit: 'Unité 2', fr: 'rencontrer des amis', de: 'Freunde treffen', hint: 'du triffst Freunde' },
+        { id: 'e2-8', unit: 'Unité 2', fr: 'écouter de la musique', de: 'Musik hören', hint: 'ich höre Musik' },
+        { id: 'e2-9', unit: 'Unité 2', fr: 'faire du vélo', de: 'Fahrrad fahren', hint: 'du fährst Rad' },
+        { id: 'e2-10', unit: 'Unité 2', fr: 'aller au cinéma', de: 'ins Kino gehen', hint: 'ins = in das' },
+        // Einheit 3
+        { id: 'e3-1', unit: 'Unité 3', fr: 'Quelle heure est-il ?', de: 'Wie spät ist es?', hint: 'Mot à mot : Comme tard est-il ?' },
+        { id: 'e3-2', unit: 'Unité 3', fr: 'neuf heures moins quart (8:45)', de: 'Viertel vor neun', hint: 'vor = avant' },
+        { id: 'e3-3', unit: 'Unité 3', fr: 'neuf heures et quart (9:15)', de: 'Viertel nach neun', hint: 'nach = après' },
+        { id: 'e3-4', unit: 'Unité 3', fr: 'huit heures et demi (8:30)', de: 'halb neun', hint: 'En allemand on regarde l’heure suivante !' },
+        { id: 'e3-5', unit: 'Unité 3', fr: 'Quand as-tu du temps ?', de: 'Wann hast du Zeit?', hint: 'die Zeit = le temps' },
+        { id: 'e3-6', unit: 'Unité 3', fr: "Je n'ai pas le temps.", de: 'Ich habe keine Zeit.', hint: 'keine Zeit' },
+        { id: 'e3-7', unit: 'Unité 3', fr: 'faire les devoirs', de: 'Hausaufgaben machen', hint: 'die Hausaufgaben' },
+        // Einheit 4
+        { id: 'e4-1', unit: 'Unité 4', fr: 'se lever', de: 'aufstehen', hint: 'verbe séparable : ich stehe auf' },
+        { id: 'e4-2', unit: 'Unité 4', fr: 'prendre le petit déjeuner', de: 'frühstücken', hint: 'das Frühstück' },
+        { id: 'e4-3', unit: 'Unité 4', fr: 'se laver les dents', de: 'Zähne putzen', hint: 'Ich putze meine Zähne' },
+        { id: 'e4-4', unit: 'Unité 4', fr: 'commencer', de: 'anfangen', hint: 'verbe séparable : ich fange an' },
+        { id: 'e4-5', unit: 'Unité 4', fr: 'À 16 heures, je rentre à la maison.', de: 'Um 16 Uhr fahre ich nach Hause.', hint: 'nach Hause = à la maison' },
+        { id: 'e4-6', unit: 'Unité 4', fr: 'regarder la télévision', de: 'fernsehen', hint: 'verbe séparable : ich sehe fern' },
+        { id: 'e4-7', unit: 'Unité 4', fr: 'À 8h30, je vais au lit.', de: 'Um halb 9 gehe ich ins Bett.', hint: 'ins Bett gehen' },
+        // Einheit 5
+        { id: 'e5-1', unit: 'Unité 5', fr: "l'année", de: 'das Jahr', hint: 'pluriel : die Jahre' },
+        { id: 'e5-2', unit: 'Unité 5', fr: 'en janvier', de: 'im Januar', hint: 'im + mois' },
+        { id: 'e5-3', unit: 'Unité 5', fr: 'au printemps', de: 'im Frühling', hint: 'saison' },
+        { id: 'e5-4', unit: 'Unité 5', fr: 'en été', de: 'im Sommer', hint: 'saison chaude' },
+        { id: 'e5-5', unit: 'Unité 5', fr: 'en automne', de: 'im Herbst', hint: 'saison' },
+        { id: 'e5-6', unit: 'Unité 5', fr: 'Le soleil brille.', de: 'Die Sonne scheint.', hint: 'die Sonne' },
+        { id: 'e5-7', unit: 'Unité 5', fr: 'Il pleut.', de: 'Es regnet.', hint: 'verbe regnen' },
+        { id: 'e5-8', unit: 'Unité 5', fr: 'Il neige.', de: 'Es schneit.', hint: 'verbe schneien' },
+        // Einheit 6
+        { id: 'e6-1', unit: 'Unité 6', fr: 'Quand as-tu ton anniversaire ?', de: 'Wann hast du Geburtstag?', hint: 'der Geburtstag' },
+        { id: 'e6-2', unit: 'Unité 6', fr: 'Joyeux anniversaire !', de: 'Alles Gute zum Geburtstag!', hint: 'formule classique' },
+        { id: 'e6-3', unit: 'Unité 6', fr: 'le 1er (premier)', de: 'am ersten', hint: 'am 1.' },
+        { id: 'e6-4', unit: 'Unité 6', fr: 'la date', de: 'das Datum', hint: 'neutre : das' },
+        // Einheit 7
+        { id: 'e7-1', unit: 'Unité 7', fr: 'manger', de: 'essen', hint: 'ich esse, du isst' },
+        { id: 'e7-2', unit: 'Unité 7', fr: 'boire', de: 'trinken', hint: 'ich trinke, du trinkst' },
+        { id: 'e7-3', unit: 'Unité 7', fr: 'toujours (100%)', de: 'immer', hint: 'adverbe de fréquence' },
+        { id: 'e7-4', unit: 'Unité 7', fr: 'la plupart du temps (75%)', de: 'meistens', hint: 'adverbe de fréquence' },
+        { id: 'e7-5', unit: 'Unité 7', fr: 'souvent (50%)', de: 'oft', hint: 'adverbe de fréquence' },
+        { id: 'e7-6', unit: 'Unité 7', fr: 'parfois (25%)', de: 'manchmal', hint: 'adverbe de fréquence' },
+        { id: 'e7-7', unit: 'Unité 7', fr: 'jamais (0%)', de: 'nie', hint: 'adverbe de fréquence' }
+      ]
+    };
+
+    const TEMPLATES = {
+      geo: {
+        title: 'Géographie — La Suisse',
+        sourceLabel: 'FR · Question',
+        targetLabel: 'Réponse',
+        voiceLang: 'fr-CH',
+        text: 'Cantons | Chef-lieu de Vaud | Lausanne\nCantons | Chef-lieu du Valais | Sion\nLacs | Plus grand lac de Suisse | Lac Léman'
+      },
+      bio: {
+        title: 'Biologie — Corps humain',
+        sourceLabel: 'FR · Organe',
+        targetLabel: 'Rôle',
+        voiceLang: 'fr-CH',
+        text: 'Organes | Organe qui pompe le sang | Le coeur\nOrganes | Organes de la respiration | Les poumons\nSystème | Centre de commande du corps | Le cerveau'
+      },
+      hist: {
+        title: 'Histoire — Dates clés',
+        sourceLabel: 'FR · Événement',
+        targetLabel: 'Date',
+        voiceLang: 'fr-CH',
+        text: 'Suisse | Pacte fédéral | 1291\nSuisse | Création de la Confédération moderne | 1848\nMonde | Révolution française | 1789'
+      }
+    };
+
+    // =========================================================================
+    // 2. SAUVEGARDE LOCALE & SYSTÈME DE LEITNER (BOÎTES 1 À 4) + EXAMEN
+    // =========================================================================
+    const STORAGE_KEY = 'vocabulaire_7p_fr_v3';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const BASE_BOX_DAYS = [0, 0, 1, 3, 10]; // Boîte 1 = maintenant, B2 = +1j, B3 = +3j, B4 = +10j
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function defaultState() {
+      return {
+        activeDeckId: PEPS_DECK.id,
+        unitFilter: 'TOUT',
+        mode: 'typed',
+        cloze: false,
+        autoSpeak: false,
+        reviewAll: false,
+        masteredOnly: false,
+        sprintMode: false,
+        examDates: {},
+        dailyLog: { date: todayKey(), count: 0 },
+        streak: 0,
+        xp: 0,
+        customDecks: [],
+        progress: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vocabulaire_7p_fr_v2');
+        const parsed = raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+        if (!parsed.dailyLog || parsed.dailyLog.date !== todayKey()) {
+          parsed.dailyLog = { date: todayKey(), count: 0 };
+        }
+        return parsed;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function getAllDecks() { return [PEPS_DECK, ...state.customDecks]; }
+    function getActiveDeck() { return getAllDecks().find(d => d.id === state.activeDeckId) || PEPS_DECK; }
+
+    function getCardProgress(cardId) {
+      const p = state.progress[cardId] || {};
+      const nextReviewAt = p.nextReviewAt || (p.dueAt ? new Date(p.dueAt).toISOString() : new Date(0).toISOString());
+      return {
+        box: Math.min(4, Math.max(1, p.box || 1)),
+        nextReviewAt,
+        streak: p.streak || 0,
+        missStreak: p.missStreak || 0,
+        mastered: Boolean(p.mastered)
+      };
+    }
+
+    function getDaysUntilExam(deckId) {
+      const dStr = state.examDates[deckId];
+      if (!dStr) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = dStr.split('-').map(Number);
+      const exam = new Date(y, m - 1, d);
+      return Math.ceil((exam - today) / DAY_MS);
+    }
+
+    function getAdaptiveIntervalMs(box, deckId) {
+      if (box <= 1) return 0;
+      const daysLeft = getDaysUntilExam(deckId);
+      let days = BASE_BOX_DAYS[box] || 1;
+      if (daysLeft !== null && daysLeft >= 0) {
+        if (daysLeft <= 2) {
+          days = box === 2 ? 0.25 : box === 3 ? 0.5 : 1; // Compression sprint
+        } else if (daysLeft <= 5) {
+          days = box === 2 ? 0.5 : box === 3 ? 1 : 2;
+        } else if (daysLeft <= 10) {
+          days = Math.min(days, Math.max(1, Math.floor(daysLeft * (box / 6))));
+        }
+      }
+      return Math.round(days * DAY_MS);
+    }
+
+    function isCardDue(card) {
+      const p = getCardProgress(card.id);
+      if (p.mastered) return false;
+      return new Date(p.nextReviewAt).getTime() <= Date.now();
+    }
+
+    const CHEERS = ['Bravo ! 🎉', 'Super fort ! 🚀', 'Tu gères ! ⭐', 'En plein dans le mille ! 🎯', 'Magnifique ! 🌟'];
+
+    // =========================================================================
+    // 3. CONFETTIS & AUDIO
+    // =========================================================================
+    function launchConfetti() {
+      const colors = ['#58cc02', '#1cb0f6', '#ffc800', '#ff9600', '#ff4b4b', '#ce82ff'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    function speakText(text, lang = 'de-CH') {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    // =========================================================================
+    // 4. CORRECTION INTELLIGENTE (ß / ss ÉQUIVALENTS)
+    // =========================================================================
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/ß/g, 'ss')
+        .replace(/[….,!?;:()"/]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gradeAnswer(userInput, expected) {
+      const rawUser = (userInput || '').trim();
+      const normUser = normalize(rawUser);
+      const normExp = normalize(expected);
+      const alts = expected.split('/').map(a => normalize(a));
+      const isCorrect = normUser === normExp || alts.includes(normUser);
+
+      const expTokens = expected.split(/\s+/);
+      const usrTokens = rawUser.split(/\s+/).filter(Boolean);
+      const diffTokens = expTokens.map((tok, i) => {
+        const uTok = usrTokens[i] || '';
+        return { text: tok, ok: normalize(uTok) === normalize(tok), missing: !uTok };
+      });
+      return { isCorrect, diffTokens };
+    }
+
+    // =========================================================================
+    // 5. FILE DE RÉVISION & RENDU
+    // =========================================================================
+    let queue = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    function buildQueue(shuffle = false) {
+      const deck = getActiveDeck();
+      const byUnit = state.unitFilter === 'TOUT'
+        ? [...deck.cards]
+        : deck.cards.filter(c => c.unit === state.unitFilter);
+
+      let filtered = byUnit;
+      if (state.masteredOnly) {
+        filtered = byUnit.filter(c => getCardProgress(c.id).mastered);
+      } else if (!state.reviewAll && !state.sprintMode) {
+        filtered = byUnit.filter(isCardDue);
+      }
+
+      if (state.sprintMode) {
+        filtered.sort((a, b) => {
+          const pa = getCardProgress(a.id);
+          const pb = getCardProgress(b.id);
+          if (pa.mastered !== pb.mastered) return pa.mastered ? 1 : -1;
+          if (pb.missStreak !== pa.missStreak) return pb.missStreak - pa.missStreak;
+          return pa.box - pb.box;
+        });
+      } else if (shuffle) {
+        for (let i = filtered.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+        }
+      } else {
+        filtered.sort((a, b) => getCardProgress(a.id).box - getCardProgress(b.id).box);
+      }
+
+      queue = filtered;
+      currentIndex = 0;
+    }
+
+    function currentCard() { return queue[currentIndex] || null; }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderDecksAndUnits() {
+      const deckSelect = document.getElementById('deckSelect');
+      deckSelect.innerHTML = getAllDecks().map(d =>
+        `<option value="${escapeHtml(d.id)}" ${d.id === state.activeDeckId ? 'selected' : ''}>${escapeHtml(d.title)}</option>`
+      ).join('');
+
+      const deck = getActiveDeck();
+      document.getElementById('sourceLangTag').textContent = deck.sourceLabel || 'FR · Français';
+      document.getElementById('targetLangTag').textContent = deck.targetLabel || 'DE · Allemand';
+
+      const units = ['TOUT', ...new Set(deck.cards.map(c => c.unit))];
+      const pills = document.getElementById('unitPills');
+      pills.innerHTML = units.map(u => {
+        const active = state.unitFilter === u;
+        const label = u === 'TOUT' ? 'Tout' : u;
+        return `<button data-unit="${escapeHtml(u)}" class="unit-pill btn-3d px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${active ? 'btn-blue' : 'btn-white'}">${escapeHtml(label)}</button>`;
+      }).join('');
+
+      pills.querySelectorAll('.unit-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.unitFilter = btn.dataset.unit;
+          saveState();
+          renderDecksAndUnits();
+          buildQueue(false);
+          renderCard();
+        });
+      });
+    }
+
+    function renderStats() {
+      const deck = getActiveDeck();
+      const counts = [0, 0, 0, 0, 0];
+      let due = 0;
+      let mastered = 0;
+
+      deck.cards.forEach(c => {
+        const p = getCardProgress(c.id);
+        counts[p.box]++;
+        if (p.mastered) mastered++;
+        else if (new Date(p.nextReviewAt).getTime() <= Date.now()) due++;
+      });
+
+      const colors = ['', 'bg-rose-50 border-rose-200 text-rose-600', 'bg-orange-50 border-orange-200 text-orange-600', 'bg-sky-50 border-sky-200 text-sky-600', 'bg-emerald-50 border-emerald-200 text-emerald-600'];
+      document.getElementById('boxBreakdown').innerHTML = [1, 2, 3, 4].map(b => `
+        <div class="rounded-2xl border-2 py-2 px-1 ${colors[b]}">
+          <div class="text-[10px] font-black">B${b}</div>
+          <div class="text-lg font-black">${counts[b]}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('dueCount').textContent = due;
+      document.getElementById('streakCount').textContent = state.streak;
+      document.getElementById('xpCount').textContent = state.xp;
+
+      // Mise à jour du planificateur d'examen
+      const examInput = document.getElementById('examDateInput');
+      examInput.value = state.examDates[deck.id] || '';
+      const daysLeft = getDaysUntilExam(deck.id);
+      const badge = document.getElementById('examCountdownBadge');
+      const unmastered = Math.max(0, deck.cards.length - mastered);
+      const dailyTarget = daysLeft !== null && daysLeft > 0
+        ? Math.ceil(unmastered / daysLeft)
+        : Math.max(1, Math.min(due || unmastered, 15));
+
+      document.getElementById('examMasteredCount').textContent = mastered;
+      if (daysLeft === null) {
+        badge.classList.add('hidden');
+        document.getElementById('examDaysLeft').textContent = '—';
+        document.getElementById('examDailyTarget').textContent = unmastered ? dailyTarget : 0;
+        document.getElementById('intervalModeLabel').textContent = 'Rythme normal';
+      } else {
+        badge.classList.remove('hidden');
+        badge.textContent = daysLeft > 0 ? `J-${daysLeft}` : (daysLeft === 0 ? "Aujourd'hui !" : 'Passé');
+        document.getElementById('examDaysLeft').textContent = daysLeft >= 0 ? `J-${daysLeft}` : '0';
+        document.getElementById('examDailyTarget').textContent = unmastered ? dailyTarget : 0;
+        document.getElementById('intervalModeLabel').textContent = daysLeft <= 2 ? 'Mode Sprint ⚡' : (daysLeft <= 10 ? 'Rythme accéléré' : 'Rythme normal');
+      }
+
+      const doneToday = state.dailyLog?.date === todayKey() ? state.dailyLog.count : 0;
+      document.getElementById('dailyGoalLabel').textContent = `Fait aujourd'hui : ${doneToday} / ${dailyTarget || 1}`;
+      document.getElementById('dailyGoalBar').style.width = `${Math.min(100, Math.round((doneToday / Math.max(1, dailyTarget)) * 100))}%`;
+
+      const sprintBtn = document.getElementById('sprintModeBtn');
+      sprintBtn.className = state.sprintMode
+        ? 'btn-3d btn-red w-full py-2 rounded-2xl text-xs font-black cursor-pointer'
+        : 'btn-3d btn-orange w-full py-2 rounded-2xl text-xs font-black cursor-pointer';
+      sprintBtn.textContent = state.sprintMode ? '⚡ Mode sprint ACTIF (Quitter)' : "⚡ Mode sprint d'examen";
+    }
+
+    function renderModeUI() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = `mode-btn btn-3d py-2.5 px-2 rounded-2xl text-xs font-extrabold cursor-pointer ${active ? 'btn-blue' : 'btn-white'}`;
+      });
+      document.getElementById('typedControls').classList.toggle('hidden', state.mode !== 'typed');
+      document.getElementById('spokenControls').classList.toggle('hidden', state.mode !== 'spoken');
+      document.getElementById('flipControls').classList.toggle('hidden', state.mode !== 'flip');
+    }
+
+    function renderCard() {
+      const card = currentCard();
+      const input = document.getElementById('answerInput');
+      if (!card) {
+        document.getElementById('cardCounter').textContent = '0 / 0';
+        document.getElementById('progressBar').style.width = '100%';
+        document.getElementById('cardBoxBadge').textContent = 'Bravo !';
+        document.getElementById('promptText').textContent = state.masteredOnly
+          ? 'Aucune carte maîtrisée pour le moment.'
+          : 'Bravo ! Tu as fini toutes tes cartes à revoir aujourd’hui 🎉';
+        document.getElementById('leechBadge').classList.add('hidden');
+        document.getElementById('masteredBadge').classList.add('hidden');
+        document.getElementById('hintText').classList.add('hidden');
+        document.getElementById('clozeNote').classList.add('hidden');
+        document.getElementById('feedbackPanel').classList.add('hidden');
+        return;
+      }
+      const prog = getCardProgress(card.id);
+
+      isFlipped = false;
+      document.getElementById('cardInner').classList.remove('rotate-y-180');
+      document.getElementById('feedbackPanel').classList.add('hidden');
+      document.getElementById('hintText').classList.add('hidden');
+      document.getElementById('luckyBtn').classList.add('hidden');
+
+      document.getElementById('cardCounter').textContent = `Carte ${currentIndex + 1} / ${queue.length}`;
+      document.getElementById('progressBar').style.width = `${((currentIndex + 1) / queue.length) * 100}%`;
+      document.getElementById('cardBoxBadge').textContent = prog.mastered ? 'Maîtrisé' : `Boîte ${prog.box}`;
+      document.getElementById('unitTag').textContent = card.unit;
+      document.getElementById('leechBadge').classList.toggle('hidden', prog.missStreak < 3);
+      document.getElementById('masteredBadge').classList.toggle('hidden', !prog.mastered);
+      document.getElementById('toggleMasteredBtn').textContent = prog.mastered ? '↩ Réactiver' : '🏆 Maîtrisé';
+      document.getElementById('promptText').textContent = card.fr;
+      document.getElementById('hintText').textContent = card.hint ? `Indice : ${card.hint}` : 'Pas d’indice supplémentaire.';
+
+      const clozeNote = document.getElementById('clozeNote');
+      let targetWord = card.de;
+      if (state.cloze && card.de.includes(' ')) {
+        const words = card.de.split(/\s+/);
+        const idx = words.findIndex(w => w.length >= 4);
+        const chosen = idx >= 0 ? idx : 0;
+        targetWord = words[chosen].replace(/[.,!?]/g, '');
+        clozeNote.textContent = 'Complète le mot manquant : ' + words.map((w, i) => i === chosen ? '_____' : w).join(' ');
+        clozeNote.classList.remove('hidden');
+      } else {
+        clozeNote.classList.add('hidden');
+      }
+
+      document.getElementById('backPromptSub').textContent = card.fr;
+      document.getElementById('backAnswerText').textContent = card.de;
+      const backExtra = document.getElementById('backExtraText');
+      if (state.cloze) {
+        backExtra.textContent = `Mot caché : ${targetWord}`;
+        backExtra.classList.remove('hidden');
+      } else {
+        backExtra.classList.add('hidden');
+      }
+
+      input.value = '';
+      if (state.mode === 'typed') setTimeout(() => input.focus(), 40);
+    }
+
+    function flipCard(force) {
+      isFlipped = typeof force === 'boolean' ? force : !isFlipped;
+      document.getElementById('cardInner').classList.toggle('rotate-y-180', isFlipped);
+      if (isFlipped && state.autoSpeak && currentCard()) {
+        speakText(currentCard().de, getActiveDeck().voiceLang || 'de-CH');
+      }
+    }
+
+    function rateCard(rating) {
+      const card = currentCard();
+      if (!card) return;
+      const deck = getActiveDeck();
+      const prev = getCardProgress(card.id);
+      let nextBox = prev.box;
+      let missStreak = prev.missStreak;
+      let cardStreak = prev.streak;
+      let mastered = prev.mastered;
+
+      if (rating === 1) {
+        nextBox = 1;
+        state.streak = 0;
+        cardStreak = 0;
+        missStreak += 1;
+        mastered = false;
+      } else if (rating === 2) {
+        nextBox = Math.max(1, prev.box);
+        state.xp += 3;
+        missStreak = 0;
+      } else {
+        nextBox = Math.min(4, prev.box + 1);
+        state.streak += 1;
+        cardStreak += 1;
+        missStreak = 0;
+        state.xp += 10;
+        if (state.streak > 0 && state.streak % 3 === 0) launchConfetti();
+      }
+
+      const intervalMs = getAdaptiveIntervalMs(nextBox, deck.id);
+      state.progress[card.id] = {
+        box: nextBox,
+        nextReviewAt: new Date(Date.now() + intervalMs).toISOString(),
+        streak: cardStreak,
+        missStreak,
+        mastered
+      };
+
+      if (state.dailyLog.date !== todayKey()) state.dailyLog = { date: todayKey(), count: 0 };
+      state.dailyLog.count += 1;
+
+      saveState();
+      buildQueue(false);
+      renderStats();
+      renderCard();
+    }
+
+    function checkTyped() {
+      const card = currentCard();
+      if (!card) return;
+      let expected = card.de;
+      if (state.cloze && card.de.includes(' ')) {
+        const words = card.de.split(/\s+/);
+        const idx = words.findIndex(w => w.length >= 4);
+        expected = words[idx >= 0 ? idx : 0].replace(/[.,!?]/g, '');
+      }
+
+      const res = gradeAnswer(document.getElementById('answerInput').value, expected);
+      const panel = document.getElementById('feedbackPanel');
+      const status = document.getElementById('feedbackStatus');
+      const note = document.getElementById('feedbackNote');
+      const diffBox = document.getElementById('diffContainer');
+      const luckyBtn = document.getElementById('luckyBtn');
+
+      panel.classList.remove('hidden');
+      if (res.isCorrect) {
+        status.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+        status.className = 'text-lg font-black text-emerald-600';
+        note.textContent = 'Clique sur « Réussi ! » pour gagner +10 XP et monter ta carte de boîte.';
+        diffBox.classList.add('hidden');
+        luckyBtn.classList.remove('hidden');
+        panel.classList.add('border-emerald-300');
+        panel.classList.remove('border-rose-300');
+      } else {
+        status.textContent = 'Presque ! Regarde la petite différence 💡';
+        status.className = 'text-lg font-black text-rose-500';
+        note.textContent = 'Pas de souci, c’est comme ça qu’on mémorise le mieux !';
+        luckyBtn.classList.add('hidden');
+        panel.classList.add('border-rose-300');
+        panel.classList.remove('border-emerald-300');
+        diffBox.classList.remove('hidden');
+        document.getElementById('diffOutput').innerHTML = res.diffTokens.map(t => {
+          const cls = t.missing ? 'diff-missing' : (t.ok ? 'diff-ok' : 'diff-bad');
+          return `<span class="px-2 py-0.5 rounded-lg ${cls}">${escapeHtml(t.text)}</span>`;
+        }).join(' ');
+        document.getElementById('expectedAnswerLine').textContent = `Bonne réponse : ${card.de}`;
+      }
+
+      if (state.autoSpeak) speakText(card.de, getActiveDeck().voiceLang || 'de-CH');
+    }
+
+    function parseCustomCards(rawText) {
+      const lines = rawText.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const cards = [];
+      lines.forEach((line, i) => {
+        const sep = line.includes('|') ? '|' : (line.includes('\t') ? '\t' : ',');
+        const p = line.split(sep).map(x => x.trim());
+        if (p.length >= 3) cards.push({ id: `c-${Date.now()}-${i}`, unit: p[0], fr: p[1], de: p[2], hint: '' });
+        else if (p.length === 2) cards.push({ id: `c-${Date.now()}-${i}`, unit: 'Perso', fr: p[0], de: p[1], hint: '' });
+      });
+      if (!cards.length) throw new Error('Ajoute au moins une carte au format : Unité | Question | Réponse');
+      return cards;
+    }
+
+    // Barre ä ö ü ß
+    ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].forEach(ch => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = ch;
+      btn.className = 'btn-3d btn-white w-9 h-9 rounded-xl text-sm font-black cursor-pointer';
+      btn.addEventListener('click', () => {
+        const input = document.getElementById('answerInput');
+        const s = input.selectionStart ?? input.value.length;
+        input.value = input.value.slice(0, s) + ch + input.value.slice(input.selectionEnd ?? s);
+        input.focus();
+        input.setSelectionRange(s + 1, s + 1);
+      });
+      document.getElementById('umlautBar').appendChild(btn);
+    });
+
+    // Événements
+    document.getElementById('deckSelect').addEventListener('change', e => {
+      state.activeDeckId = e.target.value;
+      state.unitFilter = 'TOUT';
+      saveState();
+      renderDecksAndUnits();
+      buildQueue(false);
+      renderCard();
+      renderStats();
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        saveState();
+        renderModeUI();
+        renderCard();
+      });
+    });
+
+    document.getElementById('clozeToggle').addEventListener('change', e => { state.cloze = e.target.checked; saveState(); renderCard(); });
+    document.getElementById('autoSpeakToggle').addEventListener('change', e => { state.autoSpeak = e.target.checked; saveState(); });
+    document.getElementById('reviewAllToggle').addEventListener('change', e => {
+      state.reviewAll = e.target.checked;
+      if (state.reviewAll) state.masteredOnly = false;
+      document.getElementById('masteredOnlyToggle').checked = state.masteredOnly;
+      saveState();
+      buildQueue(false);
+      renderCard();
+    });
+    document.getElementById('masteredOnlyToggle').addEventListener('change', e => {
+      state.masteredOnly = e.target.checked;
+      if (state.masteredOnly) state.reviewAll = false;
+      document.getElementById('reviewAllToggle').checked = state.reviewAll;
+      saveState();
+      buildQueue(false);
+      renderCard();
+    });
+    document.getElementById('examDateInput').addEventListener('change', e => {
+      const deck = getActiveDeck();
+      if (e.target.value) state.examDates[deck.id] = e.target.value;
+      else delete state.examDates[deck.id];
+      saveState();
+      renderStats();
+    });
+    document.getElementById('sprintModeBtn').addEventListener('click', () => {
+      state.sprintMode = !state.sprintMode;
+      saveState();
+      buildQueue(false);
+      renderStats();
+      renderCard();
+    });
+    document.getElementById('toggleMasteredBtn').addEventListener('click', () => {
+      const card = currentCard();
+      if (!card) return;
+      const p = getCardProgress(card.id);
+      state.progress[card.id] = { ...p, mastered: !p.mastered };
+      saveState();
+      buildQueue(false);
+      renderStats();
+      renderCard();
+    });
+    document.getElementById('luckyBtn').addEventListener('click', () => rateCard(1));
+    document.getElementById('shuffleBtn').addEventListener('click', () => { buildQueue(true); renderCard(); });
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      getActiveDeck().cards.forEach(c => delete state.progress[c.id]);
+      state.streak = 0;
+      saveState();
+      renderStats();
+      renderCard();
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => document.getElementById('hintText').classList.toggle('hidden'));
+    document.getElementById('checkTypedBtn').addEventListener('click', checkTyped);
+    document.getElementById('answerInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkTyped(); } });
+
+    document.getElementById('listenOralBtn').addEventListener('click', () => currentCard() && speakText(currentCard().de, getActiveDeck().voiceLang));
+    document.getElementById('revealSpokenBtn').addEventListener('click', () => {
+      const card = currentCard();
+      document.getElementById('feedbackStatus').textContent = `Réponse : ${card.de}`;
+      document.getElementById('feedbackStatus').className = 'text-lg font-black text-sky-600';
+      document.getElementById('feedbackNote').textContent = 'Est-ce que tu l’as bien dit à voix haute ?';
+      document.getElementById('diffContainer').classList.add('hidden');
+      document.getElementById('feedbackPanel').classList.remove('hidden');
+    });
+
+    document.getElementById('flipFrontBtn').addEventListener('click', () => flipCard(true));
+    document.getElementById('flipBackBtn').addEventListener('click', () => flipCard(false));
+    document.getElementById('speakBackBtn').addEventListener('click', () => currentCard() && speakText(currentCard().de, getActiveDeck().voiceLang));
+    document.getElementById('speakFeedbackBtn').addEventListener('click', () => currentCard() && speakText(currentCard().de, getActiveDeck().voiceLang));
+    document.querySelectorAll('.rate-btn').forEach(btn => btn.addEventListener('click', () => rateCard(Number(btn.dataset.rate))));
+
+    document.getElementById('nextCardBtn').addEventListener('click', () => { currentIndex = (currentIndex + 1) % queue.length; renderCard(); });
+    document.getElementById('skipCardBtn').addEventListener('click', () => { currentIndex = (currentIndex + 1) % queue.length; renderCard(); });
+    document.getElementById('prevCardBtn').addEventListener('click', () => { currentIndex = (currentIndex - 1 + queue.length) % queue.length; renderCard(); });
+
+    // Modales
+    const deckModal = document.getElementById('deckModal');
+    const helpModal = document.getElementById('helpModal');
+    document.getElementById('openDeckModalBtn').addEventListener('click', () => {
+      document.getElementById('deleteCustomDeckBtn').classList.toggle('hidden', !state.customDecks.some(d => d.id === state.activeDeckId));
+      deckModal.classList.remove('hidden');
+    });
+    document.getElementById('closeDeckModalBtn').addEventListener('click', () => deckModal.classList.add('hidden'));
+    document.getElementById('openHelpModalBtn').addEventListener('click', () => helpModal.classList.remove('hidden'));
+    document.getElementById('closeHelpModalBtn').addEventListener('click', () => helpModal.classList.add('hidden'));
+
+    document.querySelectorAll('.template-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = TEMPLATES[btn.dataset.template];
+        if (!t) return;
+        document.getElementById('customDeckTitle').value = t.title;
+        document.getElementById('customSourceLabel').value = t.sourceLabel;
+        document.getElementById('customTargetLabel').value = t.targetLabel;
+        document.getElementById('customVoiceLang').value = t.voiceLang;
+        document.getElementById('customDeckInput').value = t.text;
+      });
+    });
+
+    document.getElementById('customDeckForm').addEventListener('submit', e => {
+      e.preventDefault();
+      try {
+        const deck = {
+          id: 'custom-' + Date.now(),
+          title: document.getElementById('customDeckTitle').value.trim(),
+          sourceLabel: document.getElementById('customSourceLabel').value.trim(),
+          targetLabel: document.getElementById('customTargetLabel').value.trim(),
+          voiceLang: document.getElementById('customVoiceLang').value.trim() || 'fr-CH',
+          cards: parseCustomCards(document.getElementById('customDeckInput').value)
+        };
+        state.customDecks.push(deck);
+        state.activeDeckId = deck.id;
+        state.unitFilter = 'TOUT';
+        saveState();
+        deckModal.classList.add('hidden');
+        renderDecksAndUnits();
+        buildQueue(false);
+        renderCard();
+        renderStats();
+      } catch (err) {
+        const box = document.getElementById('customDeckError');
+        box.textContent = err.message;
+        box.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('deleteCustomDeckBtn').addEventListener('click', () => {
+      state.customDecks = state.customDecks.filter(d => d.id !== state.activeDeckId);
+      state.activeDeckId = PEPS_DECK.id;
+      state.unitFilter = 'TOUT';
+      saveState();
+      deckModal.classList.add('hidden');
+      renderDecksAndUnits();
+      buildQueue(false);
+      renderCard();
+      renderStats();
+    });
+
+    document.getElementById('exportDeckBtn').addEventListener('click', () => {
+      const deck = getActiveDeck();
+      const blob = new Blob([JSON.stringify(deck, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${deck.id}.json`;
+      a.click();
+    });
+
+    // Raccourcis clavier (H = indice, Espace = retourner)
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      if (e.key.toLowerCase() === 'h') document.getElementById('hintText').classList.toggle('hidden');
+    });
+
+    // Démarrage
+    document.getElementById('clozeToggle').checked = state.cloze;
+    document.getElementById('autoSpeakToggle').checked = state.autoSpeak;
+    document.getElementById('reviewAllToggle').checked = state.reviewAll;
+    document.getElementById('masteredOnlyToggle').checked = state.masteredOnly;
+    renderDecksAndUnits();
+    renderModeUI();
+    buildQueue(false);
+    renderCard();
+    renderStats();
+  </script>
+</body>
+</html>
