@@ -336,8 +336,7 @@
                     Vérifier ✓
                   </button>
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div id="umlautBar" class="flex flex-wrap gap-1.5"></div>
+                <div class="flex items-center justify-end">
                   <span class="text-[11px] font-bold text-slate-400">Astuce : ss = ß</span>
                 </div>
               </div>
@@ -622,6 +621,54 @@
       ]
     };
 
+    const SCIENCES_DECK = {
+      id: 'sciences-7p-locomotion',
+      title: 'Sciences 7P — Appareil locomoteur',
+      sourceLabel: 'FR · Question',
+      targetLabel: 'FR · Réponse',
+      voiceLang: 'fr-CH',
+      cards: [
+        // Les os & squelette
+        { id: 'sc-1', unit: 'Les os', fr: 'Les deux os de la jambe', de: 'tibia et péroné', hint: 'Sous le genou' },
+        { id: 'sc-2', unit: 'Les os', fr: "Les deux os de l'avant-bras", de: 'radius et cubitus', hint: 'Entre le coude et le poignet' },
+        { id: 'sc-3', unit: 'Les os', fr: 'Les os du poignet', de: 'le carpe', hint: 'Petits os colorés en rouge' },
+        { id: 'sc-4', unit: 'Les os', fr: 'Les os des doigts', de: 'les phalanges', hint: '3 os dans le majeur' },
+        { id: 'sc-5', unit: 'Les os', fr: "L'os du bras (membre supérieur)", de: "l'humérus", hint: "Entre l'épaule et le coude" },
+        { id: 'sc-6', unit: 'Les os', fr: "L'os de la cuisse (membre inférieur)", de: 'le fémur', hint: "L'os le plus long du corps" },
+        { id: 'sc-7', unit: 'Les os', fr: 'Élément dur et solide qui assure la rigidité d’un membre', de: "l'os", hint: 'Organe vivant qui peut se réparer' },
+        { id: 'sc-8', unit: 'Les os', fr: 'Comment calcule-t-on le poids approximatif du squelette ?', de: 'poids du corps divisé par 5', hint: 'Ex. : 35 kg → 7 kg' },
+        // Structure & chimie
+        { id: 'sc-9', unit: 'Structure', fr: "Partie externe très solide de l'os", de: 'os compact', hint: 'Soutient le poids du corps' },
+        { id: 'sc-10', unit: 'Structure', fr: "Partie des extrémités pleine de trous qui fabrique les cellules du sang", de: 'os spongieux', hint: 'Comme une éponge' },
+        { id: 'sc-11', unit: 'Structure', fr: "Réserve de graisse à l'intérieur des grands os creux", de: 'moelle osseuse', hint: 'Au centre du tube' },
+        { id: 'sc-12', unit: 'Structure', fr: "Membrane qui recouvre l'os et lui permet de grossir en épaisseur", de: 'périoste', hint: 'Surtout chez les jeunes' },
+        { id: 'sc-13', unit: 'Structure', fr: "Ce qui donne à l'os son élasticité", de: 'les protéines', hint: 'Matière organique (détruite par le feu)' },
+        { id: 'sc-14', unit: 'Structure', fr: "Ce qui donne à l'os sa solidité et sa rigidité", de: 'les sels minéraux', hint: 'Calcium et phosphore (dissous par l’acide)' },
+        { id: 'sc-15', unit: 'Structure', fr: "Que devient un os plongé dans l'acide chlorhydrique ?", de: 'mou comme du cartilage', hint: 'Il ne reste que les protéines' },
+        { id: 'sc-16', unit: 'Structure', fr: 'Que devient un os passé dans la flamme ?', de: 'blanc et très friable', hint: 'Il ne reste que les sels minéraux' },
+        // Articulations
+        { id: 'sc-17', unit: 'Articulations', fr: 'Zone de contact entre deux os différents', de: 'articulation', hint: 'Permet les mouvements' },
+        { id: 'sc-18', unit: 'Articulations', fr: 'Organe résistant qui attache deux os l’un à l’autre', de: 'ligament', hint: 'Au niveau d’une articulation' },
+        { id: 'sc-19', unit: 'Articulations', fr: 'Liquide huileux entre deux os pour faciliter le glissement', de: 'synovie', hint: 'Comme de l’huile dans une machine' },
+        { id: 'sc-20', unit: 'Articulations', fr: 'Type d’articulation du coude et du genou', de: 'charnière', hint: 'Seulement d’avant en arrière' },
+        { id: 'sc-21', unit: 'Articulations', fr: 'Type d’articulation du pouce', de: 'en selle', hint: 'Nombreux mouvements, pas de rotation complète' },
+        { id: 'sc-22', unit: 'Articulations', fr: 'Type d’articulation de l’épaule et de la hanche', de: 'sphérique', hint: 'Rotation complète' },
+        // Muscles & mouvement
+        { id: 'sc-23', unit: 'Muscles', fr: 'Organe qui tire sur un os lors de sa contraction', de: 'muscle', hint: 'Ex. : biceps et triceps' },
+        { id: 'sc-24', unit: 'Muscles', fr: 'Partie d’un muscle qui le relie à un os', de: 'tendon', hint: 'Cordage très résistant' },
+        { id: 'sc-25', unit: 'Muscles', fr: 'Lors de la flexion du bras, quel muscle est contracté ?', de: 'le biceps', hint: 'Le triceps est relâché' },
+        { id: 'sc-26', unit: 'Muscles', fr: 'Lors de l’extension du bras, quel muscle est contracté ?', de: 'le triceps', hint: 'Le biceps est relâché' },
+        { id: 'sc-27', unit: 'Muscles', fr: 'Tendon qui relie le muscle du mollet au talon', de: "tendon d'Achille", hint: 'Permet de tendre le pied' },
+        // Accidents
+        { id: 'sc-28', unit: 'Accidents', fr: 'Rupture complète d’un os suite à un choc', de: 'fracture', hint: 'Immobilisation par plâtre ou vis' },
+        { id: 'sc-29', unit: 'Accidents', fr: 'Extension violente d’un ligament (souvent à la cheville)', de: 'entorse', hint: 'Suite à un faux mouvement' },
+        { id: 'sc-30', unit: 'Accidents', fr: 'Déboîtement de deux os normalement en contact', de: 'luxation', hint: 'Il faut remettre les os en place' },
+        { id: 'sc-31', unit: 'Accidents', fr: 'Inflammation douloureuse d’un tendon', de: 'tendinite', hint: 'Le repos est essentiel' },
+        { id: 'sc-32', unit: 'Accidents', fr: 'Contraction involontaire, longue et douloureuse du muscle', de: 'crampe', hint: 'Accident musculaire' },
+        { id: 'sc-33', unit: 'Accidents', fr: 'Douleurs dues aux toxines après un effort sans oxygène', de: 'courbatures', hint: 'Massages et bains chauds aident' }
+      ]
+    };
+
     const TEMPLATES = {
       geo: {
         title: 'Géographie — La Suisse',
@@ -694,7 +741,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function getAllDecks() { return [PEPS_DECK, ...state.customDecks]; }
+    function getAllDecks() { return [PEPS_DECK, SCIENCES_DECK, ...state.customDecks]; }
     function getActiveDeck() { return getAllDecks().find(d => d.id === state.activeDeckId) || PEPS_DECK; }
 
     function getCardProgress(cardId) {
@@ -1117,22 +1164,6 @@
       if (!cards.length) throw new Error('Ajoute au moins une carte au format : Unité | Question | Réponse');
       return cards;
     }
-
-    // Barre ä ö ü ß
-    ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].forEach(ch => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = ch;
-      btn.className = 'btn-3d btn-white w-9 h-9 rounded-xl text-sm font-black cursor-pointer';
-      btn.addEventListener('click', () => {
-        const input = document.getElementById('answerInput');
-        const s = input.selectionStart ?? input.value.length;
-        input.value = input.value.slice(0, s) + ch + input.value.slice(input.selectionEnd ?? s);
-        input.focus();
-        input.setSelectionRange(s + 1, s + 1);
-      });
-      document.getElementById('umlautBar').appendChild(btn);
-    });
 
     // Événements
     document.getElementById('deckSelect').addEventListener('change', e => {
